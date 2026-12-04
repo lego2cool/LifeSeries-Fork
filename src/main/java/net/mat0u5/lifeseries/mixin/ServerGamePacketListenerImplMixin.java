@@ -1,9 +1,11 @@
 package net.mat0u5.lifeseries.mixin;
 
 import dev.kikugie.fletching_table.annotation.MixinEnvironment;
+import net.mat0u5.lifeseries.seasons.season.finallife.boogeyman.FinalLifeBoogeymanManager;
 import net.mat0u5.lifeseries.LifeSeries;
 import net.mat0u5.lifeseries.config.modifiable.ModifiableText;
 import net.mat0u5.lifeseries.entity.triviabot.TriviaBot;
+import net.mat0u5.lifeseries.seasons.season.finallife.inbetween.trivia.InBetweenTriviaManager;
 import net.mat0u5.lifeseries.seasons.season.nicelife.NiceLife;
 import net.mat0u5.lifeseries.seasons.season.nicelife.NiceLifeTriviaManager;
 import net.mat0u5.lifeseries.seasons.season.wildlife.WildLife;
@@ -30,7 +32,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.List;
 
 import static net.mat0u5.lifeseries.LifeSeries.currentSeason;
-import net.minecraft.network.protocol.game.*;
 
 //? if <= 1.20.3 {
 //import net.minecraft.network.protocol.game.ServerboundChatCommandPacket;
@@ -43,6 +44,12 @@ import net.minecraft.network.protocol.game.ServerboundChatCommandSignedPacket;
 public class ServerGamePacketListenerImplMixin {
     @Shadow
     public ServerPlayer player;
+
+    @Inject(method = "<init>", at = @At("TAIL"))
+    private void disguiseBeforeJoin(CallbackInfo ci) {
+        if (LifeSeries.isClientOrDisabled()) return;
+        FinalLifeBoogeymanManager.disguiseBeforeJoin(player);
+    }
 
     @Inject(method = "broadcastChatMessage", at = @At("HEAD"), cancellable = true)
     private void onHandleDecoratedMessage(PlayerChatMessage message, CallbackInfo ci) {
@@ -109,7 +116,15 @@ public class ServerGamePacketListenerImplMixin {
         if (TriviaWildcard.bots.containsKey(player.getUUID())) {
             TriviaBot bot = TriviaWildcard.bots.get(player.getUUID());
             if (bot.interactedWith() && !bot.submittedAnswer()) {
-                ((IPlayer) player).ls$message(ModifiableText.MUTED_TRIVIABOT.get());
+                ((IPlayer) player).ls$message(ModifiableText.WILDLIFE_TRIVIA_MUTED.get());
+                ci.cancel();
+                return true;
+            }
+        }
+        if (InBetweenTriviaManager.bots.containsKey(player.getUUID())) {
+            TriviaBot bot = InBetweenTriviaManager.bots.get(player.getUUID());
+            if (bot.interactedWith() && !bot.submittedAnswer()) {
+                ((IPlayer) player).ls$message(ModifiableText.FINALLIFE_TRIVIA_MUTED.get());
                 ci.cancel();
                 return true;
             }
@@ -148,7 +163,7 @@ public class ServerGamePacketListenerImplMixin {
         if (LifeSeries.isClientOrDisabled()) {
             instance.broadcastSystemMessage(message, overlay);
         }
-        else {
+        else if (!FinalLifeBoogeymanManager.overwriteConnectionMessage(handler.player, false)) {
             PlayerUtils.broadcastToVisiblePlayers(handler.player, message);
         }
     }
@@ -160,5 +175,4 @@ public class ServerGamePacketListenerImplMixin {
             }
         }
     }
-
 }

@@ -137,6 +137,14 @@ public class LivesManager {
     }
 
     public int defaultTeamCanKill(String teamName) {
+        if (LifeSeries.isSeason(Seasons.FINAL_LIFE)) {
+            if (teamName.equals("lives_2")) {
+                return 3;
+            }
+            if (teamName.equals("lives_3") || teamName.equals("lives_4")) {
+                return 5;
+            }
+        }
         if (LifeSeries.isSeason(Seasons.WILD_LIFE)) {
             if (teamName.equals("lives_2")) {
                 return 3;
@@ -154,6 +162,9 @@ public class LivesManager {
     }
 
     public int defaultTeamGainLife(String teamName) {
+        if (LifeSeries.isSeason(Seasons.FINAL_LIFE)) {
+            //TODO - unknown
+        }
         if (LifeSeries.isSeason(Seasons.WILD_LIFE)) {
             if (teamName.equals("lives_1") || teamName.equals("lives_2")) {
                 return 4;
@@ -304,7 +315,7 @@ public class LivesManager {
     //~ if >= 26.2 'ChatFormatting' -> 'TeamColor' {
     public TeamColor getColorForLives(ServerPlayer player) {
         var team = player.getTeam();
-        if (currentSeason.TEAMS_SYSTEM_DISABLED.get() && team != null) {
+        if (currentSeason.isTeamsSystemDisabledFor(player) && team != null) {
             //? if <= 26.1 {
             //return team.getColor();
             //?} else {
@@ -404,7 +415,7 @@ public class LivesManager {
     public Integer getPlayerLives(ServerPlayer player) {
         if (player == null) return null;
         if (isWatcher(player)) return null;
-        return ScoreboardUtils.getScore(player, SCOREBOARD_NAME);
+        return ScoreboardUtils.getScore(SubInManager.getLivesName(player), SCOREBOARD_NAME);
     }
 
     public boolean hasAssignedLives(ServerPlayer player) {
@@ -429,7 +440,7 @@ public class LivesManager {
 
     public void resetPlayerLife(ServerPlayer player) {
         boolean livesChanged = ((IPlayer) player).ls$getLives() != null;
-        ScoreboardUtils.resetScore(player, SCOREBOARD_NAME);
+        ScoreboardUtils.resetScore(SubInManager.getLivesName(player), SCOREBOARD_NAME);
         currentSeason.reloadPlayerTeam(player);
         currentSeason.assignDefaultLives(player);
 
@@ -483,7 +494,7 @@ public class LivesManager {
         int lives = currentLives + amount;
         if (lives < 0) lives = 0;
         SessionTranscript.addRecordIfMissing(player);
-        if (!LIVES_SYSTEM_DISABLED.get()) ScoreboardUtils.setScore(player, SCOREBOARD_NAME, lives);
+        if (!LIVES_SYSTEM_DISABLED.get()) ScoreboardUtils.setScore(SubInManager.getLivesName(player), SCOREBOARD_NAME, lives);
     }
 
     public void receiveLifeFromOtherPlayer(Component playerName, ServerPlayer target, boolean isRevive) {
@@ -511,7 +522,7 @@ public class LivesManager {
         Integer livesBefore = getPlayerLives(player);
         boolean livesChanged = !Objects.equals(lives, livesBefore);
         SessionTranscript.addRecordIfMissing(player);
-        if (!LIVES_SYSTEM_DISABLED.get()) ScoreboardUtils.setScore(player, SCOREBOARD_NAME, lives);
+        if (!LIVES_SYSTEM_DISABLED.get()) ScoreboardUtils.setScore(SubInManager.getLivesName(player), SCOREBOARD_NAME, lives);
         if (lives <= 0 && !ignoreFinalDeath) {
             playerLostAllLives(player, livesBefore);
         }
@@ -676,18 +687,20 @@ public class LivesManager {
         return players;
     }
 
-    public boolean canChangeLivesNaturally(ServerPlayer player) {
+    public boolean canChangeLives(ServerPlayer player) {
+        if (isExcludedFromLivesSystem(player)) return false;
+        return canChangeLivesNoExclusions(player);
+    }
+
+    public boolean canChangeLivesNoExclusions(ServerPlayer player) {
         if (ONLY_CHANGE_LIVES_IN_SESSION.get() && currentSession != null && !AdvancedDeathsManager.hasQueuedDeath(player)) {
             return currentSession.statusStarted();
         }
         return true;
     }
 
-    public boolean canChangeLivesNaturally() {
-        if (ONLY_CHANGE_LIVES_IN_SESSION.get() && currentSession != null) {
-            return currentSession.statusStarted();
-        }
-        return true;
+    public boolean isExcludedFromLivesSystem(ServerPlayer player) {
+        return false;
     }
 
     public boolean anyPlayersOnLives(int lives) {

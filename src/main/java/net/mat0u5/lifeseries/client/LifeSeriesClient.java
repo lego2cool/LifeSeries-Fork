@@ -3,6 +3,8 @@ package net.mat0u5.lifeseries.client;
 import com.google.auto.service.AutoService;
 import net.mat0u5.lifeseries.LifeSeries;
 import net.mat0u5.lifeseries.client.config.ClientConfig;
+import net.mat0u5.lifeseries.client.features.LifeSkinsClient;
+import net.mat0u5.lifeseries.client.features.abilities.AbilitiesClient;
 import net.mat0u5.lifeseries.client.network.LifeSeriesNetworkHandlerClient;
 import net.mat0u5.lifeseries.client.registries.ClientRegistries;
 import net.mat0u5.lifeseries.client.render.TextHud;
@@ -37,6 +39,8 @@ public class LifeSeriesClient implements MultiplatformClientModInitializer, Life
     public static boolean NICELIFE_SNOWY_NETHER = true;
     public static boolean NICELIFE_DISABLE_SNOW = false;
     public static boolean SERVER_MINIMAL_ARMOR = false;
+    public static boolean RECEIVED_SNOWY_NETHER = false;
+    public static boolean RECEIVED_SERVER_MINIMAL_ARMOR = false;
 
     public static Map<String, String> playerDisguiseNames = new HashMap<>();
     public static Map<UUID, UUID> playerDisguiseUUIDs = new HashMap<>();
@@ -165,6 +169,8 @@ public class LifeSeriesClient implements MultiplatformClientModInitializer, Life
         NICELIFE_SNOWY_NETHER = true;
         NICELIFE_DISABLE_SNOW = false;
         SERVER_MINIMAL_ARMOR = false;
+        RECEIVED_SNOWY_NETHER = false;
+        RECEIVED_SERVER_MINIMAL_ARMOR = false;
         ClientSounds.resetSoundBehaviors();
 
 
@@ -204,5 +210,7 @@ public class LifeSeriesClient implements MultiplatformClientModInitializer, Life
         liveVotingEnabled = false;
 
         MorphManager.resetMorphs();
+        AbilitiesClient.reset();
+        LifeSkinsClient.reset();
     }
 }

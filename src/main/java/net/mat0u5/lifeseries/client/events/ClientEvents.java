@@ -4,6 +4,15 @@ import net.mat0u5.lifeseries.LifeSeries;
 import net.mat0u5.lifeseries.client.utils.ClientSeasonChanger;
 import net.mat0u5.lifeseries.client.LifeSeriesClient;
 import net.mat0u5.lifeseries.client.compatibilities.VoicechatClient;
+import net.mat0u5.lifeseries.client.features.abilities.AirJumpClient;
+import net.mat0u5.lifeseries.client.features.abilities.DashClient;
+import net.mat0u5.lifeseries.client.features.abilities.SummonClient;
+import net.mat0u5.lifeseries.client.features.inbetween.InBetweenChoicesClient;
+import net.mat0u5.lifeseries.client.features.inbetween.InBetweenEffectsClient;
+import net.mat0u5.lifeseries.client.features.inbetween.InBetweenMemoryCache;
+import net.mat0u5.lifeseries.client.features.inbetween.InBetweenSoundsClient;
+import net.mat0u5.lifeseries.client.features.inbetween.InBetweenTransition;
+import net.mat0u5.lifeseries.client.features.inbetween.InBetweenWindowsClient;
 import net.mat0u5.lifeseries.client.gui.EmptySleepScreen;
 import net.mat0u5.lifeseries.client.gui.trivia.NewQuizScreen;
 import net.mat0u5.lifeseries.client.gui.trivia.QuizScreen;
@@ -91,6 +100,12 @@ public class ClientEvents {
         checkReplayServer(null);
         LifeSeries.LOGGER.info("Client disconnected from server, clearing some client data.");
         LifeSeriesClient.resetClientData();
+        InBetweenWindowsClient.clear();
+        InBetweenChoicesClient.clear();
+        InBetweenEffectsClient.clear();
+        InBetweenSoundsClient.clear();
+        InBetweenTransition.stopTransition();
+        InBetweenMemoryCache.clear();
         ClientSeasonChanger.restoreLocalSeasonConfig();
         if (LifeSeries.modDisabled()) return;
     }
@@ -110,6 +125,7 @@ public class ClientEvents {
         if (LifeSeries.modDisabled()) return;
         if (player != null) {
             sendPackets(player);
+            DashClient.applyMotion(player);
         }
     }
 
@@ -125,7 +141,15 @@ public class ClientEvents {
 
             if (player != null) {
                 tryTripleJump(player);
+                AirJumpClient.tick(player);
+                DashClient.tick(player);
+                SummonClient.tick(player);
                 checkOnGroundFor(player);
+                InBetweenEffectsClient.tick(player);
+                InBetweenWindowsClient.tick(player);
+                InBetweenChoicesClient.tick(player);
+                InBetweenSoundsClient.tick(player);
+                InBetweenMemoryCache.tick();
                 if (!player.isSleeping() && (RenderUtils.getScreen() instanceof EmptySleepScreen || (RenderUtils.getScreen() instanceof NewQuizScreen quizScreen && !quizScreen.shouldCloseOnEsc()) || (RenderUtils.getScreen() instanceof QuizScreen quizScreenOld && !quizScreenOld.shouldCloseOnEsc()) || (RenderUtils.getScreen() instanceof VotingScreen votingScreen && votingScreen.requiresSleep))) {
                     RenderUtils.setScreen(null);
                 }

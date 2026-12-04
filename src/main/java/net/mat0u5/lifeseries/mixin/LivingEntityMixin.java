@@ -5,6 +5,8 @@ import net.mat0u5.lifeseries.LifeSeries;
 import net.mat0u5.lifeseries.entity.angrysnowman.AngrySnowman;
 import net.mat0u5.lifeseries.entity.snail.Snail;
 import net.mat0u5.lifeseries.entity.triviabot.TriviaBot;
+import net.mat0u5.lifeseries.registries.EffectRegistry;
+import net.mat0u5.lifeseries.seasons.season.finallife.inbetween.ability.AbilityManager;
 import net.mat0u5.lifeseries.seasons.season.wildlife.wildcards.wildcard.superpowers.Superpowers;
 import net.mat0u5.lifeseries.seasons.season.wildlife.wildcards.wildcard.superpowers.SuperpowersWildcard;
 import net.mat0u5.lifeseries.seasons.season.wildlife.wildcards.wildcard.superpowers.superpower.SuperPunch;
@@ -26,11 +28,15 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.mojang.datafixers.util.Pair;
+import net.minecraft.world.entity.EquipmentSlot;
+import java.util.List;
+
 import static net.mat0u5.lifeseries.LifeSeries.blacklist;
+import static net.mat0u5.lifeseries.LifeSeries.currentSeason;
 
 //? if >= 1.21.2 {
 import net.minecraft.world.entity.monster.creaking.Creaking;
-import java.util.List;
 //?}
 //? if = 1.21.2 {
 /*import java.util.function.DoubleSupplier;
@@ -79,6 +85,18 @@ public abstract class LivingEntityMixin {
         //?} else
         cir.setReturnValue(entity.hurtServer(level, source, WindCharge.MAX_MACE_DAMAGE.get()));
         //?}
+    }
+
+    //? if <= 1.21 {
+    /*@ModifyVariable(method = "hurt", at = @At("HEAD"), argsOnly = true)
+    private float abilityDamage(float amount, DamageSource source, float originalAmount) {
+    *///?} else {
+    @ModifyVariable(method = "hurtServer", at = @At("HEAD"), argsOnly = true)
+    private float abilityDamage(float amount, ServerLevel level, DamageSource source, float originalAmount) {
+    //?}
+        if (LifeSeries.isClientOrDisabled()) return amount;
+        if (!((Object) this instanceof ServerPlayer player)) return amount;
+        return AbilityManager.modifyDamage(player, source, amount);
     }
 
     //? if = 1.21.2 {
@@ -247,4 +265,34 @@ public abstract class LivingEntityMixin {
         return instance.getFriction();
     }
 //?}
+
+    @Inject(method = "getBlockSpeedFactor", at = @At("RETURN"), cancellable = true)
+    private void stickyFeetSpeed(CallbackInfoReturnable<Float> cir) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        if (entity.onGround() && EffectRegistry.hasStickyFeet(entity)) {
+            cir.setReturnValue(Math.min(cir.getReturnValue(), EffectRegistry.STICKY_FEET_SPEED_FACTOR));
+        }
+    }
+
+    @Inject(method = "jumpFromGround", at = @At("TAIL"))
+    private void stickyFeetJump(CallbackInfo ci) {
+        EffectRegistry.playHoneyEffects((LivingEntity) (Object) this);
+    }
+
+    @Inject(method = "checkFallDamage", at = @At("HEAD"))
+    private void stickyFeetLand(double y, boolean onGround, net.minecraft.world.level.block.state.BlockState state, net.minecraft.core.BlockPos pos, CallbackInfo ci) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        if (onGround && entity.fallDistance > 0) {
+            EffectRegistry.playHoneyEffects(entity);
+        }
+    }
+
+    //? if <= 26.2 {
+    //@ModifyArg(method = "handleEquipmentChanges", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/protocol/game/ClientboundSetEquipmentPacket;<init>(ILjava/util/List;)V"), index = 1)
+    //?} else {
+    @ModifyArg(method = "updatePlayersWithNewEquipment", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/protocol/game/ClientboundSetEquipmentPacket;<init>(ILjava/util/List;)V"), index = 1)
+    //?}
+    private List<Pair<EquipmentSlot, ItemStack>> hideEquipmentChanges(List<Pair<EquipmentSlot, ItemStack>> equipment) {
+        return currentSeason.filterVisibleEquipment((LivingEntity) (Object) this, equipment);
+    }
 }

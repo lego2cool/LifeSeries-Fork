@@ -3,9 +3,22 @@ package net.mat0u5.lifeseries.client.network;
 import com.google.auto.service.AutoService;
 import io.netty.buffer.Unpooled;
 import net.mat0u5.lifeseries.LifeSeries;
+import net.mat0u5.lifeseries.client.features.abilities.AbilitiesClient;
+import net.mat0u5.lifeseries.client.features.abilities.AbilityChargesClient;
+import net.mat0u5.lifeseries.client.features.abilities.DashClient;
+import net.mat0u5.lifeseries.client.features.abilities.SecondWindClient;
+import net.mat0u5.lifeseries.client.features.abilities.ShieldBashClient;
+import net.mat0u5.lifeseries.client.features.abilities.SnailProtectClient;
 import net.mat0u5.lifeseries.client.utils.ClientSeasonChanger;
 import net.mat0u5.lifeseries.client.LifeSeriesClient;
 import net.mat0u5.lifeseries.client.compatibilities.VoicechatClient;
+import net.mat0u5.lifeseries.client.features.inbetween.InBetweenChoicesClient;
+import net.mat0u5.lifeseries.client.features.inbetween.InBetweenEffectsClient;
+import net.mat0u5.lifeseries.client.features.inbetween.InBetweenMemoryCache;
+import net.mat0u5.lifeseries.client.features.inbetween.InBetweenSoundsClient;
+import net.mat0u5.lifeseries.client.features.inbetween.InBetweenTransition;
+import net.mat0u5.lifeseries.client.features.inbetween.InBetweenTriviaClient;
+import net.mat0u5.lifeseries.client.features.inbetween.InBetweenWindowsClient;
 import net.mat0u5.lifeseries.client.features.LifeSkinsClient;
 import net.mat0u5.lifeseries.client.features.Morph;
 import net.mat0u5.lifeseries.client.features.SnailSkinsClient;
@@ -48,7 +61,6 @@ import net.mat0u5.matlib.client.services.RegistrableClient;
 import net.mat0u5.matlib.client.utils.SharedClientInfo;
 import net.mat0u5.matlib.events.OptionalEventReturn;
 import net.mat0u5.matlib.utils.other.RegistryUtils;
-import net.mat0u5.matlib.utils.other.VersionTrackedMods;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -91,6 +103,13 @@ public class LifeSeriesNetworkHandlerClient implements RegistrableClient {
         SimplePackets.CURSE_SLIDING.setClientReceive(payload -> LifeSeriesClient.CURSE_SLIDING = payload.number());
 
         //String list payload
+        SimplePackets.ACTIVE_ABILITIES.setClientReceive(payload -> AbilitiesClient.onActiveAbilitiesPayload(payload.value()));
+        SimplePackets.HEALTH_VISION.setClientReceive(payload -> AbilitiesClient.onHealthVisionPayload(payload.value()));
+        SimplePackets.SECOND_WIND.setClientReceive(payload -> SecondWindClient.onPayload(payload.value()));
+        SimplePackets.SHIELD_BASH_COOLDOWN.setClientReceive(payload -> ShieldBashClient.onCooldownPayload(payload.value()));
+        SimplePackets.ABILITY_CHARGES.setClientReceive(payload -> AbilityChargesClient.onChargesPayload(payload.value()));
+        SimplePackets.DASH_GHOSTS.setClientReceive(payload -> DashClient.onDashGhostsPayload(payload.number()));
+        SimplePackets.SHOULDER_SNAILS_INFO.setClientReceive(payload -> SnailProtectClient.onShoulderSnailsPayload(payload.value()));
         SimplePackets.NICELIFE_LIVE_VOTING.setClientReceive(payload -> {
             LifeSeriesClient.liveVoting.clear();
             for (String string : payload.value()) {
@@ -110,6 +129,27 @@ public class LifeSeriesNetworkHandlerClient implements RegistrableClient {
         });
         SimplePackets.PREBUILT_SNAILSKINS.setClientReceive(payload -> {
             SnailSkinsClient.handlePrebuiltAssignPacket(payload.value());
+        });
+        SimplePackets.IN_BETWEEN_WINDOWS.setClientReceive(payload -> {
+            InBetweenWindowsClient.onWindowsPacket(payload.value());
+        });
+        SimplePackets.IN_BETWEEN_MEMORY_FILES.setClientReceive(payload -> {
+            InBetweenMemoryCache.onFilesPacket(payload.value());
+        });
+        SimplePackets.IN_BETWEEN_PATH_YAW.setClientReceive(payload -> {
+            InBetweenEffectsClient.setPathYaw(payload.number());
+        });
+        SimplePackets.IN_BETWEEN_TRANSITION.setClientReceive(payload -> {
+            InBetweenTransition.onPacket(payload.value());
+        });
+        SimplePackets.IN_BETWEEN_TRIVIA.setClientReceive(payload -> {
+            InBetweenTriviaClient.onPacket(payload.value());
+        });
+        SimplePackets.IN_BETWEEN_SOUNDS.setClientReceive(payload -> {
+            InBetweenSoundsClient.onPacket(payload.value());
+        });
+        SimplePackets.IN_BETWEEN_CHOICE_LABELS.setClientReceive(payload -> {
+            InBetweenChoicesClient.onLabelsPacket(payload.value());
         });
         SimplePackets.LVL1_CLAMPED_ENCHANTS.setClientReceive(payload -> {
             LifeSeriesClient.lvl1ClampedEnchants = payload.value();
@@ -214,6 +254,7 @@ public class LifeSeriesNetworkHandlerClient implements RegistrableClient {
         });
 
         //String payload
+        SimplePackets.ABILITY_GAIN_MESSAGE.setClientReceive(payload -> AbilitiesClient.onAbilityGainMessagePacket(payload.value()));
         SimplePackets.TEAM_NAME.setClientReceive(payload -> LifeSeriesClient.teamName = payload.value());
         SimplePackets.TEAM_COLOR.setClientReceive(payload -> LifeSeriesClient.teamColor = payload.value());
         SimplePackets.CURRENT_SEASON.setClientReceive(payload -> {
@@ -261,11 +302,19 @@ public class LifeSeriesNetworkHandlerClient implements RegistrableClient {
         SimplePackets.ANIMAL_DISGUISE_ARMOR.setClientReceive(payload -> Morph.showArmor = payload.value());
         SimplePackets.ANIMAL_DISGUISE_HANDS.setClientReceive(payload -> Morph.showHandItems = payload.value());
         SimplePackets.NICELIFE_DISABLE_SNOW.setClientReceive(payload -> LifeSeriesClient.NICELIFE_DISABLE_SNOW = payload.value());
-        SimplePackets.SERVER_MINIMAL_ARMOR.setClientReceive(payload -> LifeSeriesClient.SERVER_MINIMAL_ARMOR = payload.value());
+        SimplePackets.SERVER_MINIMAL_ARMOR.setClientReceive(payload -> {
+            boolean newValue = payload.value();
+            if (!LifeSeriesClient.RECEIVED_SERVER_MINIMAL_ARMOR || LifeSeriesClient.SERVER_MINIMAL_ARMOR != newValue) {
+                LifeSeriesClient.SERVER_MINIMAL_ARMOR = newValue;
+                LifeSeriesClient.RECEIVED_SERVER_MINIMAL_ARMOR = true;
+                LifeSeriesResourcePacks.checkClientPacks();
+            }
+        });
         SimplePackets.SNOWY_NETHER.setClientReceive(payload -> {
             boolean newValue = payload.value();
-            if (LifeSeriesClient.NICELIFE_SNOWY_NETHER != newValue) {
+            if (!LifeSeriesClient.RECEIVED_SNOWY_NETHER || LifeSeriesClient.NICELIFE_SNOWY_NETHER != newValue) {
                 LifeSeriesClient.NICELIFE_SNOWY_NETHER = newValue;
+                LifeSeriesClient.RECEIVED_SNOWY_NETHER = true;
                 LifeSeriesResourcePacks.checkClientPacks();
             }
         });
@@ -406,6 +455,9 @@ public class LifeSeriesNetworkHandlerClient implements RegistrableClient {
         }
         else if (customPacketPayload instanceof LifeSkinsTexturePayload payload) {
             client.execute(() -> LifeSkinsClient.handleTexture(payload.skinName(), payload.teamName(), payload.slim(), payload.textureData()));
+        }
+        else if (customPacketPayload instanceof InBetweenMemoryPayload payload) {
+            client.execute(() -> InBetweenMemoryCache.onFilePartPayload(payload.hash(), payload.totalSize(), payload.offset(), payload.data()));
         }
         else {
             return false;

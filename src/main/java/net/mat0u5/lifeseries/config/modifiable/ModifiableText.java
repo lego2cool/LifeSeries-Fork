@@ -89,6 +89,7 @@ public enum ModifiableText {
     ,SESSION_ACTION_ASSIGN_LIVES("Assign lives if necessary")
     ,SESSION_ACTION_RANDOM_TP("Random teleport distribution")
     ,SESSION_ACTION_ASSIGN_SOULMATES(Seasons.DOUBLE_LIFE, "Assign Soulmates if necessary")
+    ,SESSION_ACTION_FINALLIFE_BOOGEYMAN_SPAWN(Seasons.FINAL_LIFE, "Spawn the Boogeyman")
     ,SESSION_ACTION_TASKS(Seasons.SECRET_LIFE, "Assign Tasks")
     ,SESSION_ACTION_WILDCARD(Seasons.WILD_LIFE, "Activate Wildcard")
     ,SESSION_ACTION_ENTRY_LONG(Formatted.LOOSELY_STYLED,"§7- {} §f[{}]", List.of("action name", "trigger time"))
@@ -423,24 +424,26 @@ public enum ModifiableText {
     ,SECRETLIFE_TASK_RESET_USED(Seasons.SECRET_LIFE, "Reset all saved tasks")
     ,SECRETLIFE_SESSION_START_INFO(Seasons.SECRET_LIFE, "§fClick {}§f to learn more about Task Selection on the Wiki.", List.of("ClickHere"))
     ,SECRETLIFE_FINALE_TASK(Seasons.SECRET_LIFE, "Win Secret Life.")
-    ,WILDLIFE_SNAIL_TEXTURE_INFO(Seasons.WILD_LIFE,"§fClick {}§f to open the Snail Textures info page on the Wiki.", List.of("ClickHere"))
-    ,WILDLIFE_SNAIL_TEXTURE_PRESET_INFO(Seasons.WILD_LIFE,"§fClick {}§f to open the Snail Texture Presets info page on the Wiki.", List.of("ClickHere"))
     ,WILDLIFE_SNAIL_DEFAULT_NAME(Seasons.WILD_LIFE, Formatted.PLAIN,"{}'s Snail", List.of("Player"))
     ,WILDLIFE_SNAIL_NAME_REQUEST(Seasons.WILD_LIFE, "{}§7 requests their snail name to be §f{}§7", List.of("Player", "name"))
     ,WILDLIFE_SNAIL_NAME_REQUEST_PROMPT(Seasons.WILD_LIFE, "§7Click {}§7 to accept.", List.of("ClickHere"))
-    ,WILDLIFE_SNAIL_TEXTURES_LIST(Seasons.WILD_LIFE, "§7The following skins have been found: §f{}", List.of("list"))
     ,WILDLIFE_SNAIL_NAME_SET(Seasons.WILD_LIFE, "Set {}'s snail name to {}", List.of("Player", "name"))
     ,WILDLIFE_SNAIL_NAME_RESET_SINGLE(Seasons.WILD_LIFE, "Reset {}'s snail name to {}", List.of("Player", "name"))
     ,WILDLIFE_SNAIL_NAME_RESET_MULTIPLE(Seasons.WILD_LIFE, "Reset the snail name for {} targets", List.of("number of targets"))
     ,WILDLIFE_SNAIL_NAME_GET(Seasons.WILD_LIFE, "{}'s snail is called {}", List.of("Player", "name"))
-    ,WILDLIFE_SNAIL_TEXTURES_PRESET_ERROR(Seasons.WILD_LIFE, "Invalid snail skin preset")
-    ,WILDLIFE_SNAIL_TEXTURES_PRESET_ERROR_CUSTOM(Seasons.WILD_LIFE, "That player already has a custom snail skin")
-    ,WILDLIFE_SNAIL_TEXTURES_PRESET_SET_SINGLE(Seasons.WILD_LIFE, "{}'s snail skin preset was set to '{}'", List.of("Player", "skin"))
-    ,WILDLIFE_SNAIL_TEXTURES_PRESET_SET_MULTIPLE(Seasons.WILD_LIFE, "Set snail skin preset of {} targets to '{}'", List.of("number of targets", "skin"))
-    ,WILDLIFE_SNAIL_TEXTURES_PRESET_RANDOM_SINGLE(Seasons.WILD_LIFE, "Randomized {}'s snail skin preset", List.of("Player"))
-    ,WILDLIFE_SNAIL_TEXTURES_PRESET_RANDOM_MULTIPLE(Seasons.WILD_LIFE, "Randomized snail skin preset of {} targets", List.of("number of targets"))
-    ,WILDLIFE_SNAIL_TEXTURES_PRESET_RESET_SINGLE(Seasons.WILD_LIFE, "Reset {}'s snail skin preset", List.of("Player"))
-    ,WILDLIFE_SNAIL_TEXTURES_PRESET_RESET_MULTIPLE(Seasons.WILD_LIFE, "Reset snail skin preset of {} targets", List.of("number of targets"))
+    ,WILDLIFE_SNAIL_TEXTURE_INFO(List.of(Seasons.WILD_LIFE, Seasons.FINAL_LIFE),"§fClick {}§f to open the Snail Textures info page on the Wiki.", List.of("ClickHere"))
+    ,WILDLIFE_SNAIL_TEXTURE_PRESET_INFO(List.of(Seasons.WILD_LIFE, Seasons.FINAL_LIFE),"§fClick {}§f to open the Snail Texture Presets info page on the Wiki.", List.of("ClickHere"))
+    ,WILDLIFE_SNAIL_TEXTURES_LIST(List.of(Seasons.WILD_LIFE, Seasons.FINAL_LIFE), "§7The following skins have been found: §f{}", List.of("list"))
+    ,WILDLIFE_SNAIL_TEXTURES_PRESET_ERROR(List.of(Seasons.WILD_LIFE, Seasons.FINAL_LIFE), "Invalid snail skin preset")
+    ,WILDLIFE_SNAIL_TEXTURES_PRESET_ERROR_CUSTOM(List.of(Seasons.WILD_LIFE, Seasons.FINAL_LIFE), "That player already has a custom snail skin")
+    ,WILDLIFE_SNAIL_TEXTURES_PRESET_SET_SINGLE(List.of(Seasons.WILD_LIFE, Seasons.FINAL_LIFE), "{}'s snail skin preset was set to '{}'", List.of("Player", "skin"))
+    ,WILDLIFE_SNAIL_TEXTURES_PRESET_SET_MULTIPLE(List.of(Seasons.WILD_LIFE, Seasons.FINAL_LIFE), "Set snail skin preset of {} targets to '{}'", List.of("number of targets", "skin"))
+    ,WILDLIFE_SNAIL_TEXTURES_PRESET_RANDOM_SINGLE(List.of(Seasons.WILD_LIFE, Seasons.FINAL_LIFE), "Randomized {}'s snail skin preset", List.of("Player"))
+    ,WILDLIFE_SNAIL_TEXTURES_PRESET_RANDOM_MULTIPLE(List.of(Seasons.WILD_LIFE, Seasons.FINAL_LIFE), "Randomized snail skin preset of {} targets", List.of("number of targets"))
+    ,WILDLIFE_SNAIL_TEXTURES_PRESET_RESET_SINGLE(List.of(Seasons.WILD_LIFE, Seasons.FINAL_LIFE), "Reset {}'s snail skin preset", List.of("Player"))
+    ,WILDLIFE_SNAIL_TEXTURES_PRESET_RESET_MULTIPLE(List.of(Seasons.WILD_LIFE, Seasons.FINAL_LIFE), "Reset snail skin preset of {} targets", List.of("number of targets"))
+    ,WILDLIFE_SNAIL_TEXTURES_RELOAD(List.of(Seasons.WILD_LIFE, Seasons.FINAL_LIFE), "§7Reloading snail textures...")
+    ,WILDLIFE_SNAIL_TEXTURES_NONE(List.of(Seasons.WILD_LIFE, Seasons.FINAL_LIFE), "§7No snail skins have been added yet. Run '§f/snail textures info§7' to learn how to add them.")
     ,WILDLIFE_SUPERPOWER_ASSIGN_RESET_SINGLE(Seasons.WILD_LIFE, "Reset {}'s superpower assignment", List.of("Player"))
     ,WILDLIFE_SUPERPOWER_ASSIGN_RESET_MULTIPLE(Seasons.WILD_LIFE, "Reset the superpower assignment of {} targets", List.of("number of targets"))
     ,WILDLIFE_SUPERPOWER_ASSIGN_SINGLE(Seasons.WILD_LIFE, "Forced {}'s superpower to be {} when the next superpower randomization happens", List.of("Player", "power"))
@@ -476,15 +479,14 @@ public enum ModifiableText {
     ,WILDLIFE_TRIVIA_SET_MULTIPLE(Seasons.WILD_LIFE, "Assigned trivia of {} targets", List.of("number of targets"))
     ,WILDLIFE_TRIVIA_RESET_SINGLE(Seasons.WILD_LIFE, "Reset {}'s assigned trivia", List.of("Player"))
     ,WILDLIFE_TRIVIA_RESET_MULTIPLE(Seasons.WILD_LIFE, "Reset assigned trivia of {} targets", List.of("number of targets"))
-    ,MUTED_TRIVIABOT(Seasons.WILD_LIFE, "<Trivia Bot> No phoning a friend allowed!")
+    ,WILDLIFE_TRIVIA_RESET_USED(Seasons.WILD_LIFE, "Reset all used trivia questions")
+    ,WILDLIFE_TRIVIA_MUTED(Seasons.WILD_LIFE, "<Trivia Bot> No phoning a friend allowed!")
     ,WILDLIFE_HUNGER_INACTIVE(Seasons.WILD_LIFE, "The Hunger wildcard is not active right now.")
     ,WILDLIFE_HUNGER_RANDOMIZE_TITLE(Seasons.WILD_LIFE, "")
     ,WILDLIFE_HUNGER_RANDOMIZE_SUBTITLE(Seasons.WILD_LIFE, "§7Food is about to be randomised...")
     ,WILDLIFE_HUNGER_RANDOMIZE_MANUAL(Seasons.WILD_LIFE, "§7Randomizing food...")
     ,WILDLIFE_MOBSWAP_INACTIVE(Seasons.WILD_LIFE, "The Mob Swap wildcard is not active right now.")
     ,WILDLIFE_MOBSWAP_SWAP_MANUAL(Seasons.WILD_LIFE, "§7Swapping...")
-    ,WILDLIFE_SNAIL_TEXTURES_RELOAD(Seasons.WILD_LIFE, "§7Reloading snail textures...")
-    ,WILDLIFE_SNAIL_TEXTURES_NONE(Seasons.WILD_LIFE, "§7No snail skins have been added yet. Run '§f/snail textures info§7' to learn how to add them.")
     ,WILDLIFE_TRIVIA_TEXTURES_RELOAD(Seasons.WILD_LIFE, "§7Reloading trivia textures...")
     ,WILDLIFE_TRIVIA_TEXTURES_NONE(Seasons.WILD_LIFE, "§7No trivia skins have been added yet. Run '§f/trivia textures info§7' to learn how to add them.")
     ,WILDLIFE_TRIVIA_TEXTURES_LIST(Seasons.WILD_LIFE, "§7The following skins have been found: §f{}", List.of("list"))
@@ -608,6 +610,7 @@ public enum ModifiableText {
     ,NICELIFE_TRIVIA_NOTFOUND(Seasons.NICE_LIFE, "Could not find trivia with that question")
     ,NICELIFE_TRIVIA_ASSIGNED(Seasons.NICE_LIFE, "Successfuly assigned trivia")
     ,NICELIFE_TRIVIA_RESET(Seasons.NICE_LIFE, "Reset assigned trivia")
+    ,NICELIFE_TRIVIA_RESET_USED(Seasons.NICE_LIFE, "Reset all used trivia questions")
     ,NICELIFE_TRIVIA_ALL_WRONG_PT1(Seasons.NICE_LIFE, "§f<§2§mTrivia§m§2 Santa Bot§f>§4 WRONG! WRONG! WRONG! ALL WRONG!")
     ,NICELIFE_TRIVIA_ALL_WRONG_PT2(Seasons.NICE_LIFE, "§f<§2§mTrivia§m§2 Santa Bot§f>§4 SNOW MUST GO ON!")
     ,NICELIFE_REDWINTER_PT1(Seasons.NICE_LIFE, "§eThe last yellow falls..")
@@ -620,6 +623,59 @@ public enum ModifiableText {
     ,NICELIFE_NICELIST_VOTE_ERROR_INSUFFICIENT(Seasons.NICE_LIFE, "§cInsufficient votes")
     ,NICELIFE_NICELIST_VOTE_ERROR_AGREEMENT(Seasons.NICE_LIFE, "§cNo agreement reached")
     ,NICELIFE_NICELIST_VOTE_RESULT(Seasons.NICE_LIFE, "§2The winner is...")
+
+    ,FINALLIFE_BOOGEYMAN_COMMAND_DISABLED(Seasons.FINAL_LIFE, "This command is only available when the Final Life Boogeyman has been enabled in the config.")
+    ,FINALLIFE_BOOGEYMAN_COMMAND_ALREADY(Seasons.FINAL_LIFE, "That player is already a Boogeyman")
+    ,FINALLIFE_BOOGEYMAN_COMMAND_NOT(Seasons.FINAL_LIFE, "That player is not a Boogeyman")
+    ,FINALLIFE_BOOGEYMAN_COMMAND_UNKNOWN(Seasons.FINAL_LIFE, "Could not find a player named {}", List.of("Player"))
+    ,FINALLIFE_BOOGEYMAN_NOTICE_ADDED(Seasons.FINAL_LIFE, "§cYou are now a Boogeyman!")
+    ,FINALLIFE_BOOGEYMAN_NOTICE_REMOVED(Seasons.FINAL_LIFE, "§cYou are no longer a Boogeyman!")
+    ,FINALLIFE_BOOGEYMAN_COMMAND_NONE(Seasons.FINAL_LIFE, "There aren't any boogeymen")
+    ,FINALLIFE_BOOGEYMAN_COMMAND_CLEAR(Seasons.FINAL_LIFE, "Cleared all boogeymen")
+    ,FINALLIFE_BOOGEYMAN_LIST(Seasons.FINAL_LIFE, "Current Boogeymen: {}", List.of("list"))
+    ,FINALLIFE_BOOGEYMAN_ADD(Seasons.FINAL_LIFE, "{} is now a Boogeyman", List.of("Player"))
+    ,FINALLIFE_BOOGEYMAN_REMOVE(Seasons.FINAL_LIFE, "{} is no longer a Boogeyman", List.of("Player"))
+    ,FINALLIFE_BOOGEYMAN_SPAWN(Seasons.FINAL_LIFE, "Spawned {} as the Boogeyman", List.of("Player"))
+    ,FINALLIFE_BOOGEYMAN_DESPAWN(Seasons.FINAL_LIFE, "Despawned {} as the Boogeyman",List.of("Player"))
+    ,FINALLIFE_BOOGEYMAN_COMMAND_ALREADY_SPAWNED(Seasons.FINAL_LIFE, "That Boogeyman is already spawned in")
+    ,FINALLIFE_BOOGEYMAN_COMMAND_ALREADY_DESPAWNED(Seasons.FINAL_LIFE, "That Boogeyman is already despawned")
+    ,FINALLIFE_BOOGEYMAN_USERNAME(Seasons.FINAL_LIFE, "The_Boogeyman")
+    ,FINALLIFE_BOOGEYMAN_MESSAGE_JOIN(Seasons.FINAL_LIFE, Formatted.LOOSELY_STYLED, "§e{} joined the game", List.of("username"))
+    ,FINALLIFE_BOOGEYMAN_MESSAGE_LEAVE(Seasons.FINAL_LIFE, Formatted.LOOSELY_STYLED, "§e{} left the game", List.of("username"))
+
+    ,FINALLIFE_INBETWEEN_COMMAND_ENTER(Seasons.FINAL_LIFE, "Sent {} {} to the In-Between", List.of("amount", "player/s"))
+    ,FINALLIFE_INBETWEEN_COMMAND_EXIT(Seasons.FINAL_LIFE, "Returned {} {} from the In-Between", List.of("amount", "player/s"))
+    ,FINALLIFE_INBETWEEN_COMMAND_DEATHS_GET(Seasons.FINAL_LIFE, "{} has {} stored {}", List.of("Player", "amount", "death/s"))
+    ,FINALLIFE_INBETWEEN_COMMAND_DEATHS_SET(Seasons.FINAL_LIFE, "Set {}'s stored deaths to {}", List.of("Player", "amount"))
+    ,FINALLIFE_ABILITIES_COMMAND_GET(Seasons.FINAL_LIFE, "{}'s abilities: {}", List.of("Player", "abilities"))
+    ,FINALLIFE_ABILITIES_COMMAND_GET_NONE(Seasons.FINAL_LIFE, "{} has no abilities", List.of("Player"))
+    ,FINALLIFE_ABILITIES_COMMAND_ADD_SINGLE(Seasons.FINAL_LIFE, "Gave {} the {} ability", List.of("Player", "ability"))
+    ,FINALLIFE_ABILITIES_COMMAND_ADD_MULTIPLE(Seasons.FINAL_LIFE, "Gave {} targets the {} ability", List.of("number of targets", "ability"))
+    ,FINALLIFE_ABILITIES_COMMAND_ADD_ALREADY(Seasons.FINAL_LIFE, "{} already has the {} ability", List.of("Player", "ability"))
+    ,FINALLIFE_ABILITIES_COMMAND_REMOVE_SINGLE(Seasons.FINAL_LIFE, "Removed the {} ability from {}", List.of("ability", "Player"))
+    ,FINALLIFE_ABILITIES_COMMAND_REMOVE_MULTIPLE(Seasons.FINAL_LIFE, "Removed the {} ability from {} targets", List.of("ability", "number of targets"))
+    ,FINALLIFE_ABILITIES_COMMAND_REMOVE_MISSING(Seasons.FINAL_LIFE, "{} doesn't have the {} ability", List.of("Player", "ability"))
+    ,FINALLIFE_ABILITIES_COMMAND_CLEAR_SINGLE(Seasons.FINAL_LIFE, "Cleared {}'s abilities", List.of("Player"))
+    ,FINALLIFE_ABILITIES_COMMAND_CLEAR_MULTIPLE(Seasons.FINAL_LIFE, "Cleared the abilities of {} targets", List.of("number of targets"))
+    ,FINALLIFE_ABILITIES_COMMAND_UNKNOWN(Seasons.FINAL_LIFE, "Unknown ability '{}'", List.of("ability"))
+    ,FINALLIFE_ABILITIES_COMMAND_DISABLED(Seasons.FINAL_LIFE, "The {} ability is disabled in the config", List.of("ability"))
+    ,FINALLIFE_ABILITIES_SUMMON_UNKNOWN(Seasons.FINAL_LIFE, "Could not find a player named {}", List.of("Player"))
+    ,FINALLIFE_ABILITIES_SUMMON_NONE_ONLINE(Seasons.FINAL_LIFE, "There is nobody to summon right now")
+    ,FINALLIFE_ABILITIES_SUMMON_MESSAGE_JOIN(Seasons.FINAL_LIFE, Formatted.LOOSELY_STYLED, "§e{} joined the game", List.of("Player"))
+    ,FINALLIFE_ABILITIES_SUMMON_COMMAND_ADD(Seasons.FINAL_LIFE, "{} is now waiting to be summoned", List.of("Player"))
+    ,FINALLIFE_ABILITIES_SUMMON_COMMAND_ADD_ALREADY(Seasons.FINAL_LIFE, "{} is already waiting / has already been summoned", List.of("Player"))
+    ,FINALLIFE_ABILITIES_SUMMON_COMMAND_REMOVE(Seasons.FINAL_LIFE, "{} is no longer waiting to be summoned", List.of("Player"))
+    ,FINALLIFE_ABILITIES_SUMMON_COMMAND_REMOVE_MISSING(Seasons.FINAL_LIFE, "{} is not waiting to be summoned", List.of("Player"))
+    ,FINALLIFE_ABILITIES_SUMMON_COMMAND_LIST(Seasons.FINAL_LIFE, "Players waiting to be summoned: {}", List.of("list"))
+    ,FINALLIFE_ABILITIES_SUMMON_COMMAND_NONE(Seasons.FINAL_LIFE, "There are no players waiting to be summoned")
+    ,FINALLIFE_ABILITIES_SUMMON_COMMAND_CLEAR(Seasons.FINAL_LIFE, "Cleared all players waiting to be summoned")
+    ,FINALLIFE_TRIVIA_QUESTION_INVALID(Seasons.FINAL_LIFE, "Could not find trivia with that question.")
+    ,FINALLIFE_TRIVIA_SET_SINGLE(Seasons.FINAL_LIFE, "Assigned {}'s trivia", List.of("Player"))
+    ,FINALLIFE_TRIVIA_SET_MULTIPLE(Seasons.FINAL_LIFE, "Assigned trivia of {} targets", List.of("number of targets"))
+    ,FINALLIFE_TRIVIA_RESET_SINGLE(Seasons.FINAL_LIFE, "Reset {}'s assigned trivia", List.of("Player"))
+    ,FINALLIFE_TRIVIA_RESET_MULTIPLE(Seasons.FINAL_LIFE, "Reset assigned trivia of {} targets", List.of("number of targets"))
+    ,FINALLIFE_TRIVIA_RESET_USED(Seasons.FINAL_LIFE, "Reset all used trivia questions")
+    ,FINALLIFE_TRIVIA_MUTED(Seasons.FINAL_LIFE, "<Trivia Bot> No phoning a friend allowed!")
 
 //ModifiableText.NAME.get(
 
@@ -640,7 +696,7 @@ public enum ModifiableText {
     final String name;
     final String defaultValue;
     final List<String> args;
-    final Seasons requiredSeason;
+    final List<Seasons> requiredSeasons; // Empty = in all seasons
 
     ModifiableText(String defaultValue) {
         this(Formatted.STYLED, defaultValue);
@@ -652,7 +708,7 @@ public enum ModifiableText {
         this(formatted, defaultValue, null);
     }
     ModifiableText(Formatted formatted, String defaultValue, List<String> args) {
-        this(null, formatted, defaultValue, args);
+        this(List.of(), formatted, defaultValue, args);
     }
 
     ModifiableText(Seasons requiredSeason, String defaultValue) {
@@ -666,11 +722,26 @@ public enum ModifiableText {
     }
 
     ModifiableText(Seasons requiredSeason, Formatted formatted, String defaultValue, List<String> args) {
-        this.requiredSeason = requiredSeason;
+        this(List.of(requiredSeason), formatted, defaultValue, args);
+    }
+
+    ModifiableText(List<Seasons> requiredSeasons, String defaultValue) {
+        this(requiredSeasons, defaultValue, null);
+    }
+    ModifiableText(List<Seasons> requiredSeasons, String defaultValue, List<String> args) {
+        this(requiredSeasons, Formatted.STYLED, defaultValue, args);
+    }
+
+    ModifiableText(List<Seasons> requiredSeasons, Formatted formatted, String defaultValue, List<String> args) {
+        this.requiredSeasons = requiredSeasons;
         this.formatted = formatted;
         this.name = this.name().toLowerCase(Locale.ROOT).replace("_",".");
         this.defaultValue = ModifiableTextManager.fromMinecraftColorFormatting(defaultValue.replace("{}","%s"));
         this.args = args;
+    }
+
+    public String getConfigKey() {
+        return "text." + this.name;
     }
 
     public Component get(Object... args) {
@@ -771,7 +842,7 @@ public enum ModifiableText {
             }
             */
 
-            if (modifiableText.requiredSeason != null && currentSeason != null && currentSeason.getSeason() != modifiableText.requiredSeason) continue;
+            if (!modifiableText.requiredSeasons.isEmpty() && currentSeason != null && !modifiableText.requiredSeasons.contains(currentSeason.getSeason())) continue;
             ModifiableTextManager.register(modifiableText.name, defaultValue, modifiableText.getRegisterArgs());
         }
     }

@@ -4,6 +4,7 @@ import net.mat0u5.lifeseries.seasons.season.Seasons;
 import net.mat0u5.lifeseries.utils.other.IdentifierHelper;
 import net.mat0u5.lifeseries.utils.player.PlayerUtils;
 import net.minecraft.core.Holder;
+import net.minecraft.network.protocol.game.ClientboundStopSoundPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -134,8 +135,8 @@ public enum ModifiableSound {
 	,WILDLIFE_SNAIL_PROPELLER(Seasons.WILD_LIFE, IdentifierHelper.lifeseries("wildlife_snail_propeller"))
 	,WILDLIFE_SNAIL_WALK(Seasons.WILD_LIFE, IdentifierHelper.lifeseries("wildlife_snail_walk"))
 
-	,PASTLIFE_SOCIETY(Seasons.PAST_LIFE, IdentifierHelper.lifeseries("pastlife_society"))
-	,PASTLIFE_SOCIETY_END_MEMBER(Seasons.PAST_LIFE, IdentifierHelper.lifeseries("pastlife_society_end_member"))
+	,PASTLIFE_SOCIETY(IdentifierHelper.lifeseries("pastlife_society"))
+	,PASTLIFE_SOCIETY_END_MEMBER(IdentifierHelper.lifeseries("pastlife_society_end_member"))
 
 	,NICELIFE_SANTABOT_INTRO(Seasons.NICE_LIFE, IdentifierHelper.lifeseries("nicelife_santabot_intro"))
 	,NICELIFE_SANTABOT_SUSPENSE(Seasons.NICE_LIFE, IdentifierHelper.lifeseries("nicelife_santabot_suspense"))
@@ -165,8 +166,57 @@ public enum ModifiableSound {
 	,NICELIFE_NICELIST_END(Seasons.NICE_LIFE, IdentifierHelper.lifeseries("nicelife_nicelist_end"))
 	,NICELIFE_NICELIST_VOTE_FAIL(Seasons.NICE_LIFE, IdentifierHelper.lifeseries("nicelife_naughtylist"))
 	,NICELIFE_NICELIST_WINNER(Seasons.NICE_LIFE, SoundEvents.FIREWORK_ROCKET_LAUNCH)
-	,NICELIFE_SNOWMAN_HIT(Seasons.NICE_LIFE, IdentifierHelper.lifeseries("nicelife_snowman_hit"))
-	,NICELIFE_SNOWMAN_GROWL(Seasons.NICE_LIFE, IdentifierHelper.lifeseries("nicelife_snowman_growl"))
+	,NICELIFE_SNOWMAN_HIT(IdentifierHelper.lifeseries("nicelife_snowman_hit"))
+	,NICELIFE_SNOWMAN_GROWL(IdentifierHelper.lifeseries("nicelife_snowman_growl"))
+
+	,FINALLIFE_BOOGEYMAN_JOIN(Seasons.FINAL_LIFE, SoundEvents.LIGHTNING_BOLT_THUNDER)
+	,FINALLIFE_BOOGEYMAN_HEARTBEAT(Seasons.FINAL_LIFE, SoundEvents.WARDEN_HEARTBEAT)
+	,FINALLIFE_INBETWEEN_ENTER(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("finallife_inbetween_enter"))
+	,FINALLIFE_INBETWEEN_EXIT(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("finallife_inbetween_exit"))
+	,FINALLIFE_DIMENSION_LEAVE(Seasons.FINAL_LIFE, IdentifierHelper.vanilla("block.portal.trigger"))
+	,FINALLIFE_TRIVIA_INTRO(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("finallife_trivia_intro"))
+	,FINALLIFE_TRIVIA_SUSPENSE(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("wildlife_trivia_suspense"))
+	,FINALLIFE_TRIVIA_SUSPENSE_END(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("wildlife_trivia_suspense_end"))
+	,FINALLIFE_TRIVIA_CORRECT(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("wildlife_trivia_correct"))
+	,FINALLIFE_TRIVIA_INCORRECT(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("wildlife_trivia_incorrect"))
+	//? if <= 1.20.2 {
+	//,FINALLIFE_TRIVIA_TELEPORT(Seasons.FINAL_LIFE, SoundEvents.ENDERMAN_TELEPORT)
+	//?} else {
+	,FINALLIFE_TRIVIA_TELEPORT(Seasons.FINAL_LIFE, SoundEvents.PLAYER_TELEPORT)
+	//?}
+	,FINALLIFE_ABILITY_GAIN(Seasons.FINAL_LIFE, SoundEvents.EXPERIENCE_ORB_PICKUP)
+	,FINALLIFE_ABILITY_LOSE(Seasons.FINAL_LIFE, SoundEvents.NOTE_BLOCK_DIDGERIDOO)
+	,FINALLIFE_SECOND_WIND_HEARTBEAT(Seasons.FINAL_LIFE, SoundEvents.WARDEN_HEARTBEAT)
+	,FINALLIFE_SHIELD_BASH(Seasons.FINAL_LIFE, SoundEvents.GENERIC_EXPLODE)
+	,FINALLIFE_ABILITY_NO_FOOD(Seasons.FINAL_LIFE, SoundEvents.GENERIC_EAT)
+	//~ if >= 1.21 'SoundEvents.BAT_TAKEOFF' -> 'SoundEvents.WIND_CHARGE_BURST' {
+	,FINALLIFE_AIR_JUMP(Seasons.FINAL_LIFE, SoundEvents.WIND_CHARGE_BURST)
+	,FINALLIFE_DASH(Seasons.FINAL_LIFE, SoundEvents.WIND_CHARGE_BURST)
+	//~}
+	,FINALLIFE_ABILITY_SUMMON(Seasons.FINAL_LIFE, SoundEvents.WARDEN_EMERGE)
+	,FINALLIFE_SNAIL_PROTECT_BLOCK(Seasons.FINAL_LIFE, IdentifierHelper.vanilla("item.shield.block"))
+	,FINALLIFE_SNAIL_PROTECT_HIT(Seasons.FINAL_LIFE, IdentifierHelper.vanilla("entity.player.attack.knockback"))
+	,FINALLIFE_SNAIL_PROTECT_RETURN(Seasons.FINAL_LIFE, SoundEvents.ITEM_PICKUP)
+	,FINALLIFE_SNAIL_PROTECT_READY(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("wildlife_snail_attack"))
+	,FINALLIFE_SNAIL_PROTECT_ATTACK(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("wildlife_snail_attack"))
+	,FINALLIFE_SNAIL_PROTECT_BURN(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("wildlife_snail_burn"))
+	,FINALLIFE_SNAIL_PROTECT_DROWN(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("wildlife_snail_drown"))
+	,FINALLIFE_SNAIL_PROTECT_FALL(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("wildlife_snail_fall"))
+	,FINALLIFE_SNAIL_PROTECT_FLY(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("wildlife_snail_fly"))
+	,FINALLIFE_SNAIL_PROTECT_LAVA(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("wildlife_snail_lava"))
+	,FINALLIFE_SNAIL_PROTECT_PROPELLER(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("wildlife_snail_propeller"))
+	,FINALLIFE_SNAIL_PROTECT_WALK(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("wildlife_snail_walk"))
+	,FINALLIFE_SNAIL_PROTECT_HURT(Seasons.FINAL_LIFE, SoundEvents.HOSTILE_HURT)
+	,FINALLIFE_SNAIL_PROTECT_DEATH(Seasons.FINAL_LIFE, SoundEvents.HOSTILE_DEATH)
+	//? if <= 1.20.2 {
+	//,FINALLIFE_SNAIL_PROTECT_TELEPORT(Seasons.FINAL_LIFE, SoundEvents.ENDERMAN_TELEPORT)
+	//?} else {
+	,FINALLIFE_SNAIL_PROTECT_TELEPORT(Seasons.FINAL_LIFE, SoundEvents.PLAYER_TELEPORT)
+	//?}
+	,FINALLIFE_ABILITY_THROWABLE_WEAPON_THROW(Seasons.FINAL_LIFE, IdentifierHelper.vanilla("item.trident.throw"))
+	,FINALLIFE_ABILITY_WEAPON_HIT(Seasons.FINAL_LIFE, IdentifierHelper.vanilla("entity.player.attack.strong"))
+	,FINALLIFE_ABILITY_WEAPON_AIR(Seasons.FINAL_LIFE, IdentifierHelper.lifeseries("finallife_fly_woosh"))
+	,FINALLIFE_ABILITY_WEAPON_CHARGED(Seasons.FINAL_LIFE, IdentifierHelper.vanilla("item.crossbow.loading_end"))
 	;
 
 	final String name;
@@ -251,6 +301,10 @@ public enum ModifiableSound {
 
 	public void playWithSource(Collection<ServerPlayer> players, Entity source, SoundSource soundCategory, float volume, float pitch) {
 		PlayerUtils.playSoundWithSourceToPlayers(players, source, this.get(), soundCategory, volume, pitch);
+	}
+
+	public void stop(ServerPlayer player) {
+		player.connection.send(new ClientboundStopSoundPacket(IdentifierHelper.parse(getCurrentSoundId()), null));
 	}
 
 	public static void registerAllSounds() {
